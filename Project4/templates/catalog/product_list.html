@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My Products | Product Video Publisher{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>My Products</h1>
+  <a class="button" href="{% url 'product_create' %}">Add product</a>
+</section>
+
+{% for product in products %}
+<article class="panel">
+  <h2>{{ product.name }}</h2>
+  <p class="description">{{ product.description }}</p>
+  <div class="toolbar">
+    <a href="{% url 'product_edit' product.pk %}" aria-label="Edit {{ product.name }}">Edit product</a>
+    <a href="{% url 'product_images' product.pk %}">Product photos</a>
+    <a href="{% url 'product_videos' product.pk %}">Video Library</a>
+  </div>
+</article>
+{% empty %}
+<p>No products yet. Use <strong>Add product</strong> to create your first one.</p>
+{% endfor %}
+{% endblock %}

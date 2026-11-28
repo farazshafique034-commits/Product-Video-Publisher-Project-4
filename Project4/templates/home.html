@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Product Video Publisher</h1>
+  <p>Manage product videos and schedule them for publication on YouTube.</p>
+  {% if user.is_authenticated %}
+    <a class="button" href="{% url 'product_list' %}">Open My Products</a>
+  {% else %}
+    <a class="button" href="{% url 'signup' %}">Create an account</a>
+  {% endif %}
+</section>
+{% endblock %}

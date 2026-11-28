@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Schedule an upload | Product Video Publisher{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{% if job %}Edit scheduled upload{% else %}Schedule an upload{% endif %}</h1>
+  <p>Choose who can see the video. Private is the default for test uploads.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="toolbar form-actions">
+      <button type="submit">Save schedule</button>
+      <a href="{% url 'schedule_list' %}">Back to Schedule</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

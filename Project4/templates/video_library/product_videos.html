@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Video Library | Product Video Publisher{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <a href="{% url 'product_list' %}">Back to My Products</a>
+  <h1>{{ product.name }} · Video Library</h1>
+  <p><a class="button" href="{% url 'import_product_video' product.pk %}">Import from link</a></p>
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="form-actions"><button type="submit">Upload video</button></div>
+  </form>
+</section>
+
+<h2>Saved videos</h2>
+{% for video in videos %}
+<article class="panel">
+  <h3>{{ video.title }}</h3>
+  <p>{{ video.size_bytes|filesizeformat }} · {{ video.uploaded_at|date:"j M Y" }} · {{ video.get_storage_backend_display }}</p>
+  <video controls preload="none" aria-label="{{ video.title }}" style="width:100%; max-width:640px;">
+    <source src="{% url 'preview_video' video.pk %}" type="video/mp4">
+  </video>
+  <details>
+    <summary>Manage video</summary>
+    <form method="post" action="{% url 'rename_video' video.pk %}">
+      {% csrf_token %}
+      <label for="title-{{ video.pk }}">Video title</label>
+      <input id="title-{{ video.pk }}" name="title" value="{{ video.title }}" maxlength="150" required>
+      <p><button type="submit">Save title</button></p>
+    </form>
+    <details>
+      <summary>Remove video</summary>
+      <p>This removes the video from the product library.</p>
+      <form method="post" action="{% url 'delete_video' video.pk %}">
+        {% csrf_token %}
+        <button type="submit">Confirm removal</button>
+      </form>
+    </details>
+  </details>
+</article>
+{% empty %}
+<section class="panel"><p>No videos have been uploaded for this product.</p></section>
+{% endfor %}
+{% endblock %}

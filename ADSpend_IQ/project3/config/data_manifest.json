@@ -1,0 +1,21 @@
+{
+  "dataset_name": "Pakistan Fashion Social Intelligence Demo",
+  "provenance": "100% synthetic - not real brand observations",
+  "generated_at": "2026-11-13T00:00:00Z",
+  "random_seed": 42,
+  "summary": {
+    "total_posts": 2400,
+    "total_comments": 5000,
+    "brands": 3,
+    "platforms": 3,
+    "linked_posts": 2400,
+    "synthetic_posts": 2400,
+    "synthetic_comments": 5000
+  },
+  "files": {
+    "posts": "project3/data/raw/social_posts.csv",
+    "comments": "project3/data/raw/social_comments.csv",
+    "post_truth": "project3/data/external/synthetic_post_truth.csv",
+    "comment_truth": "project3/data/external/synthetic_comment_truth.csv"
+  }
+}

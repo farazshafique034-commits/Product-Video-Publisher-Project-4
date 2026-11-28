@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Product photos | Product Video Publisher{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <a href="{% url 'product_list' %}">Back to My Products</a>
+  <h1>{{ product.name }}</h1>
+  <p>Add photos from different angles, such as the front, side, and back.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="form-actions"><button type="submit">Upload photos</button></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Product photos</h2>
+  {% if photos %}
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem;">
+      {% for photo in photos %}
+        <img
+          src="{% url 'product_image_file' photo.pk %}"
+          alt="{{ product.name }} photo {{ forloop.counter }}"
+          loading="lazy"
+          style="width:100%; aspect-ratio:4/3; object-fit:contain; background:#f4f6fa; border-radius:0.5rem;"
+        >
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No photos uploaded yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

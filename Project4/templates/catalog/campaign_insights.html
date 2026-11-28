@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Campaign Insights | Product Video Publisher{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Campaign Insights</h1>
+  <p>Review sentiment, advertising coverage, and audience groups before planning a product video.</p>
+  <div class="toolbar">
+    <a class="button" href="{% url 'product_list' %}">Open My Products</a>
+    <a href="{% url 'schedule_list' %}">View upload schedule</a>
+  </div>
+</section>
+
+{% for card in cards %}
+<article class="panel">
+  <h2>{{ card.title }}</h2>
+  {% if card.summary %}
+    <p>Most frequent values in <strong>{{ card.summary.column }}</strong> across {{ card.summary.rows }} rows read.</p>
+    <ul>
+      {% for label, count in card.summary.top %}
+        <li><strong>{{ label }}</strong> · {{ count }}</li>
+      {% endfor %}
+    </ul>
+    <p>Source <code style="overflow-wrap:anywhere">{{ card.summary.source }}</code></p>
+    <p><strong>Planning suggestion</strong> {{ card.suggestion }}</p>
+  {% else %}
+    <p>No compatible CSV found in the local project folder. Save a CSV export from that project and refresh this page.</p>
+  {% endif %}
+</article>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}YouTube | Product Video Publisher{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>YouTube</h1>
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  {% if connection %}<p>Connected channel: <strong>{{ connection.channel_title }}</strong></p>{% endif %}
+  <form method="post" action="{% url 'youtube_connect' %}">
+    {% csrf_token %}
+    <button type="submit">{% if connection %}Reconnect YouTube{% else %}Connect YouTube{% endif %}</button>
+  </form>
+</section>
+{% if connection %}
+<section class="panel">
+  <h2>Private test upload</h2>
+  <form method="post" action="{% url 'youtube_private_upload' %}">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="form-actions"><button type="submit">Upload privately</button></div>
+  </form>
+</section>
+{% endif %}
+{% if uploads %}
+<section class="panel">
+  <h2>Test uploads</h2>
+  <ul>
+  {% for item in uploads %}
+    <li>{{ item.video.title }} ·
+      {% if item.youtube_id %}
+        <a href="https://www.youtube.com/watch?v={{ item.youtube_id }}">Open private video</a>
+      {% elif item.state == "review" %}Check YouTube Studio
+      {% else %}Uploading{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

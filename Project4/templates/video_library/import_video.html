@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Import Video | Product Video Publisher{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <a href="{% url 'product_videos' product.pk %}">Back to Video Library</a>
+  <h1>Import a video for {{ product.name }}</h1>
+  <p>Enter a direct HTTPS link to an MP4 from an approved source. Maximum size is 50 MiB.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="form-actions"><button type="submit">Import video</button></div>
+  </form>
+
+  {% if show_sample %}
+    <form method="post" class="form-actions">
+      {% csrf_token %}
+      <button type="submit" name="use_sample" value="1">Import sample video</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

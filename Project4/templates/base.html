@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Product Video Publisher{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      color: #182338;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    header { background: #fff; border-bottom: 1px solid #dce3ec; }
+    nav, main { max-width: 960px; margin: auto; padding: 1.25rem; }
+    nav, .toolbar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { color: inherit; font-weight: 750; text-decoration: none; margin-right: auto; }
+    main { padding-top: 2rem; }
+    .panel {
+      background: #fff;
+      border: 1px solid #dce3ec;
+      border-radius: 0.85rem;
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+      margin-bottom: 1rem;
+    }
+    h1, h2 { margin: 0 0 0.75rem; line-height: 1.2; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+    h2 { font-size: 1.25rem; }
+    a { color: #1848a8; }
+    .button, button {
+      display: inline-block;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid #1848a8;
+      border-radius: 0.45rem;
+      background: #1848a8;
+      color: #fff;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    nav form { margin: 0; }
+    label { display: block; font-weight: 650; margin-top: 1rem; }
+    input, textarea {
+      display: block;
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #9caac0;
+      border-radius: 0.35rem;
+      color: inherit;
+      background: #fff;
+      font: inherit;
+    }
+    :focus-visible { outline: 3px solid #4675d2; outline-offset: 3px; }
+    .helptext { color: #46556c; font-size: 0.9rem; }
+    .errorlist { color: #a01b24; }
+    .form-actions { margin-top: 1.25rem; }
+    .description { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="{% url 'home' %}">Product Video Publisher</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'product_list' %}">My Products</a>
+        <a href="{% url 'youtube_studio' %}">YouTube</a>
+        <a href="{% url 'schedule_list' %}">Schedule</a>
+        <a href="{% url 'campaign_insights' %}">Campaign Insights</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+        <a href="{% url 'signup' %}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

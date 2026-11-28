@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block title %}Schedule | Product Video Publisher{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Upload schedule</h1>
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  {% if connected %}
+    <a class="button" href="{% url 'schedule_new' %}">Schedule a video</a>
+  {% else %}
+    <a class="button" href="{% url 'youtube_studio' %}">Connect YouTube</a>
+  {% endif %}
+  <a href="{% url 'schedule_list' %}" style="margin-left:1rem;">Refresh status</a>
+</section>
+
+<section class="panel" aria-labelledby="status-heading">
+  <h2 id="status-heading">Upload status</h2>
+  <ul>
+    {% for label, count in status_counts %}
+      <li>{{ label }} <strong>{{ count }}</strong></li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% timezone "Asia/Karachi" %}
+{% for job in jobs %}
+<article class="panel">
+  <h2>{{ job.title }}</h2>
+  <p>{{ job.video.title }} · {{ job.run_at|date:"j M Y, g:i A" }} PKT</p>
+  <p><strong>{{ job.get_state_display }}</strong></p>
+  {% if job.detail %}<p>{{ job.detail }}</p>{% endif %}
+  <p>Requested visibility: {{ job.get_visibility_display }}</p>
+  {% if job.youtube_url %}
+    <p>YouTube visibility: {{ job.get_reported_visibility_display|default:"Not reported" }}</p>
+    <a href="{{ job.youtube_url }}">Open video on YouTube</a>
+  {% endif %}
+  <div class="toolbar">
+    {% if job.state == "scheduled" or job.state == "failed" %}
+      <a href="{% url 'schedule_edit' job.pk %}">{% if job.state == "failed" %}Reschedule{% else %}Edit schedule{% endif %}</a>
+    {% endif %}
+    {% if job.state == "scheduled" %}
+      <form method="post" action="{% url 'schedule_cancel' job.pk %}">
+        {% csrf_token %}
+        <button type="submit">Cancel schedule</button>
+      </form>
+    {% elif job.state == "cancelled" %}
+      <form method="post" action="{% url 'schedule_delete' job.pk %}">
+        {% csrf_token %}
+        <button type="submit">Delete cancelled schedule</button>
+      </form>
+    {% endif %}
+  </div>
+</article>
+{% empty %}
+<p>No uploads scheduled yet.</p>
+{% endfor %}
+{% endtimezone %}
+{% endblock %}

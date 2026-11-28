@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Log in | Product Video Publisher{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>Log in</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <div class="form-actions"><button type="submit">Log in</button></div>
+  </form>
+  <p>Need an account? <a href="{% url 'signup' %}">Register</a>.</p>
+</section>
+{% endblock %}
